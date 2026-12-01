@@ -1,0 +1,25 @@
+{
+  "files": ["examples/access.log", "examples/auth.log"],
+  "rules": [
+    {
+      "name": "http_requests_total",
+      "help": "HTTP requests by method and status.",
+      "pattern": "\"(?P<method>[A-Z]+) \\S+ HTTP/[0-9.]+\" (?P<status>\\d{3}) ",
+      "labels": ["method", "status"]
+    },
+    {
+      "name": "http_response_bytes_total",
+      "help": "Response bytes sent, by status.",
+      "pattern": "\" (?P<status>\\d{3}) (?P<bytes>\\d+) ",
+      "labels": ["status"],
+      "value_group": "bytes"
+    },
+    {
+      "name": "ssh_failed_logins_total",
+      "help": "Failed SSH password logins by source address (at most 3 addresses, the rest are counted as other).",
+      "pattern": "Failed password for .* from (?P<source>[0-9a-f.:]+) port",
+      "labels": ["source"],
+      "max_series": 3
+    }
+  ]
+}
